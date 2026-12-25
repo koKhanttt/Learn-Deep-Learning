@@ -10,5 +10,3 @@ def compute_output(w, x):
 
 W = [0.9, -0.6, -0.5]
 X = [1, -1, -1]
-
-print(compute_output(W, X))
