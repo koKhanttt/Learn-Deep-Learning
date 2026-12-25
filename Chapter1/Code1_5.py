@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+from Code1_1 import compute_output
 import random
 
 color_list = ['r-', 'm-', 'y-', 'c-', 'b-', 'g-']
@@ -45,5 +46,22 @@ y_train = [1.0, 1.0, 1.0, -1.0]
 
 w = [0.2, -0.6, 0.25]
 
-show_learning(w)
+all_correct = False
+
+while not all_correct:
+    all_correct = True
+
+    random.shuffle(index_list)
+
+    for i in index_list:
+        x = X_train[i]
+        y = y_train[i]
+        p_out = compute_output(w, x)
+
+        if y != p_out:
+            for j in range(0, len(w)):
+                w[j] += (y * LEARNING_RATE * x[j])
+            all_correct = False
+            show_learning(w)
+
 plt.show()
